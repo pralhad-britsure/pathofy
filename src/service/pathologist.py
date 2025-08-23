@@ -10,6 +10,7 @@ def get_pathologists(
     city: Optional[str],
     district: Optional[str],
     state: Optional[str],
+    status: Optional[str],
     page: int = 1,
     limit: int = 10
 ) -> List[Pathologist]:
@@ -23,6 +24,8 @@ def get_pathologists(
         query = query.filter(Pathologist.district.ilike(f"%{city}%"))
     if state:
         query = query.filter(Pathologist.state.ilike(f"%{state}%"))
+    if status:
+        query = query.filter(Pathologist.status == status)
 
     offset = (page - 1) * limit
     return query.offset(offset).limit(limit).all()

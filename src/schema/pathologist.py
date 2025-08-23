@@ -1,5 +1,12 @@
 from pydantic import BaseModel
 from typing import Optional, List
+from enum import Enum
+
+
+class StatusEnum(str, Enum):
+    active = "Active"
+    blacklisted = "Blacklisted"
+
 
 class PathologistResponse(BaseModel):
     id: int
